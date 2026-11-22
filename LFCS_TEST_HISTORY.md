@@ -16,13 +16,17 @@ Copy the template below for each daily, weekly, baseline, retest, or final simul
 
 ---
 
+## On-demand Targeted Practical Tests (TPTs)
+
+A TPT is learner-triggered and may be taken at any time. Its scope is one or more selected objective IDs, domains, and/or recorded weaknesses. It follows the same multi-question practical format, assessment modes, per-question rubric, and execution-profile requirements as other practical tests. Use attempt IDs such as `TPT-001` and question IDs such as `TPT-001-Q01`. Record the selected scope clearly in the attempt metadata and append the complete attempt here. Also add a compact result entry to `LFCS_PROGRESS.md` and update relevant objective statuses and weaknesses only when supported by evidence. A TPT supplements scheduled daily and weekly tests; it does not replace them by default.
+
 ## Attempt template
 
 ### Attempt metadata
 
 - **Attempt ID:**
 - **Date:**
-- **Type:** baseline / daily master test / weekly test / retest / final simulation
+- **Type:** baseline / daily master test / targeted practical test (TPT) / weekly test / retest / final simulation
 - **Study day / week:**
 - **Assessment mode:** Open-reference / Documentation-only / Closed-help
 - **Lab distro/version:**
