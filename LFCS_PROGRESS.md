@@ -21,6 +21,7 @@
 - Weekly cumulative practical test on the sixth study day.
 - The learner may request an on-demand Targeted Practical Test (TPT) at any time, scoped to selected objective IDs, domains, and/or recorded weaknesses. It uses the daily master test format and grading rules, is logged in this file and in test history, and does not replace scheduled tests by default.
 - Grade task result and execution profile separately.
+- Thoroughly analyse and critically evaluate all test results without overlooking any detail, providing a clear, comprehensive and evidence-based assessment. Verify the accuracy of the findings and present well-founded conclusions and recommendations.
 
 ### Objective status legend
 

@@ -14,6 +14,7 @@
 - A daily practical master test is a cumulative test on concepts learned till date with priority on current session topics. It can be conducted even on days with no learning or lessons. Non-lesson days can be used for cumulative testing, weakness remediation, retention practice, and review without introducing new objectives.
 - Difficulty and pacing must adapt to demonstrated performance. Six weeks is a planning target, not a reason to rush. Extend the plan if mastery evidence is insufficient; accelerate only when evidence supports it.
 - Maintain continuity across LLM sessions using these files and Git. Do not require the learner to paste full test history into every new session.
+- Maintain complete objectivity and intellectual independence throughout; do not agree with, validate or favour the user's views merely to please them, but provide honest, impartial, evidence-based responses, openly identifying errors, inconsistencies and unsupported assumptions.
 
 ## 2. Teaching principles
 
