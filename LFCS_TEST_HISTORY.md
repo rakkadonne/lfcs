@@ -8,7 +8,7 @@
 
 | Attempt ID | Date | Type | Mode | Total score | Key outcome | Progress snapshot updated? |
 |---|---|---|---|---:|---|---|
-| — | — | — | — | — | No attempts recorded yet | No |
+| BASELINE-01 | 2026-12-16 | Baseline | Open-reference | 60.4 / 100 avg. (provisional) | 5 questions; sampled gaps diagnosed; no mastery awarded | Yes |
 
 ## How to append an attempt
 
@@ -92,4 +92,88 @@ A TPT is learner-triggered and may be taken at any time. Its scope is one or mor
 
 ## Attempts
 
-_No attempts recorded yet. Append the first baseline assessment here._
+
+---
+
+## BASELINE-01 — Baseline practical assessment
+
+### Attempt metadata
+- **Attempt ID:** BASELINE-01
+- **Date:** 2026-12-16
+- **Type:** Baseline
+- **Study day / week:** Setup / Day 0
+- **Assessment mode:** Open-reference
+- **Lab distro/version:** Debian GNU/Linux 13 (trixie); Rocky Linux 10.2 (Red Quartz)
+- **Lab access:** Two VMs, SSH access, internet available, snapshots/rollback available on both (reported before assessment)
+- **Total elapsed:** 95 minutes, learner-reported (Q01 10m + Q02 25m + Q03 20m + Q04 15m + Q05 25m). Nominal planned duration was 75 minutes.
+- **Allowed resources:** Man pages, local docs, internet (Open-reference)
+- **Actual resource summary:** Man pages reported for all five questions. Internet search explicitly reported in Q04 to identify Cockpit on port 9090. No AI/human assistance reported. Exact search terms/time not reported.
+- **Overall score:** Provisional arithmetic mean **60.4 / 100** across five diagnostic task scores; not an LFCS exam score.
+- **Objective/domain coverage:** E01–E08, E10–E11; U01–U06; S01–S08, S13; N01–N07; O01–O05, O15.
+- **Safety flags:** Caution only: stopped `cockpit.socket` during investigation and restarted it later. No evidence of SSH, firewall, or storage changes.
+- **Evidence status:** Partially verified from pasted command output; persistence/reboot behavior and some required end-state checks were not demonstrated.
+- **Summary:** Useful shell, systemd, network and storage command discovery; significant gaps in shared-directory inheritance, storage metadata/inodes/fstab, DNS diagnosis, process resource usage, and package ownership lookup. No objective is mastered from this baseline.
+
+### BASELINE-01-Q01 — Log creation, filtering, backup, link and permissions
+- **Difficulty / objective IDs:** D1–D2; E01–E08, E10–E11
+- **Learner result:** Complete; learner-reported 10 minutes; man pages used; self-rated intermediate with some effort.
+- **Task score:** **78 / 100**
+- **Rubric:** Correctness 32/40; reliability/persistence 14/20; troubleshooting/method 17/20; explanation/verification 15/20.
+- **Rationale:** Created a five-line log with multiple levels, filtered the error line, wrote `wc -l` output to a count file, copied a backup, created a symbolic link, and set `user.log` to mode 640. Displayed source, backup, link target content, and filtered/count output. The count was present as `1 user-error.log` but not separately reported as a numeric answer. Other generated files retained default permissions; the required permission target appears to apply specifically to `user.log`. The hard-link attempt failed because the name already existed; the symbolic link remained valid. Backup content matched visually, but no `cmp`/hash check.
+- **Execution profile:** 10 minutes; man pages (`echo`, `grep`, `ln`) reported; no internet/AI/human help reported. Independent completion: yes, with some effort.
+- **Evidence supplied:** Command transcript, `ls -l`, `cat`, `wc` output, and explanation of `echo -e`, redirection and octal permissions.
+- **What remains unverified:** Exact count reporting in required format; systematic verification of every artifact; backup comparison beyond displayed matching content.
+- **Next retest:** Changed log levels/filename; require a pipeline or equivalent that clearly reports matching lines and count, then verify mode, link, and backup with explicit evidence.
+
+### BASELINE-01-Q02 — Users, group and shared workspace
+- **Difficulty / objective IDs:** D2; U01–U06
+- **Learner result:** Partial; learner-reported 25 minutes; man pages used.
+- **Task score:** **52 / 100**
+- **Rubric:** Correctness 24/40; reliability/persistence 8/20; troubleshooting/method 12/20; explanation/verification 8/20.
+- **Rationale:** Created group `baseline-test` (GID 2001) and two users (UIDs 2011/2012) with that primary group. Created `/var/baseline-test`, assigned group ownership, and set directory mode 770. Initial file creation worked, but cross-user append was denied until ownership/modes were adjusted. Final shown files were root-owned, group `baseline-test`, mode 660; second user successfully appended to the first file after corrections. The requested inheritance behavior was not configured or verified; directory listing did not show setgid (`s`) and no child-directory test was provided. The learner conflated sticky bit with group inheritance; sticky bit and setgid serve different purposes. Account lookup attempts used invalid `getent` database names; `getent group baseline-test` and `/etc/passwd` grep gave partial evidence.
+- **Execution profile:** 25 minutes; man pages (`chmod`) reported; no internet/AI/human help reported. Independent completion: partial. Multiple typos/invalid commands and permission/ownership iterations; recovery eventually allowed shared file writing.
+- **Evidence supplied:** `groupadd`, `useradd`, `chown`, `chmod`, `su`, file-write/append tests, `getent`, and final listing/output.
+- **What remains unverified:** New child directories inherit group ownership; intended shared-directory delete semantics; final effective access from both users across files and subdirectories.
+- **Next retest:** Set up a fresh shared tree and verify group inheritance, file creation, directory creation, write access and deletion behavior as two users. Explain setgid vs sticky bit vs default ACL.
+
+### BASELINE-01-Q03 — Storage inventory and persistent mounts
+- **Difficulty / objective IDs:** D1–D2; S01–S08, S13
+- **Learner result:** Partial; learner-reported 20 minutes; man pages used.
+- **Task score:** **46 / 100**
+- **Rubric:** Correctness 21/40; reliability/persistence 7/20; troubleshooting/method 10/20; explanation/verification 8/20.
+- **Rationale:** Used `lsblk`, `df -h`, and `du` on Debian and Rocky. Correctly distinguished `du` directory usage from `df` filesystem capacity in practice, and recognized `/etc/fstab` as the persistent-mount configuration file. Did not provide filesystem types, UUIDs/labels, inode capacity, or a concrete safe fstab validation/recovery workflow. `du` output contained expected permission errors and transient `/proc` races; suppressing stderr hid these but did not add missing metadata. Rocky output showed LVM root and separate `/boot`, but filesystem metadata was not captured.
+- **Execution profile:** 20 minutes; man pages reported; no internet/AI/human help reported. Independent completion: partial.
+- **Evidence supplied:** `lsblk`, `df -h`, `du` output on both VMs and written self-assessment.
+- **What remains unverified:** Filesystem types/UUIDs, inode capacity, mount source/options, full block-device metadata, fstab syntax validation and recovery plan.
+- **Next retest:** Read-only inventory requiring filesystem type/UUID, mount source, free blocks and free inodes; explain how to validate fstab and recover from a bad entry without actually risking boot.
+
+### BASELINE-01-Q04 — Network configuration and diagnosis
+- **Difficulty / objective IDs:** D2–D3; N01–N07
+- **Learner result:** Partial to complete; learner-reported 15 minutes; man pages and an internet search reported.
+- **Task score:** **70 / 100**
+- **Rubric:** Correctness 30/40; reliability/persistence 14/20; troubleshooting/method 13/20; explanation/verification 13/20.
+- **Rationale:** Collected interface addresses, routes, resolver configuration, listening sockets, SSH status and logs on both distros. Identified the distro-specific service name difference (`ssh` on Debian vs `sshd` on Rocky). `nslookup debian` timed out against configured resolvers, while `ping debian` on Debian resolved via local host mapping to 127.0.1.1; this does not demonstrate public DNS resolution. Rocky had no `nslookup` command; public hostname resolution was not successfully tested. Ping to a peer IP worked on one path, while a forced interface/source path failed; the evidence is insufficient to conclude routing is the only cause. Correctly identified Cockpit at TCP 9090 and tested its listener by stopping `cockpit.socket`; Q05 later shows it was started again. SSH attempt to peer reached authentication but failed credentials, so it is not a network reachability failure.
+- **Execution profile:** 15 minutes; man pages reported and internet search to identify Cockpit on port 9090; exact query/time not reported. No AI/human help reported. Independent completion: partial-to-strong for evidence collection.
+- **Evidence supplied:** `ip a`, `ip route`, `/etc/resolv.conf`, `ss -tulpn`, `systemctl status ssh/sshd`, `journalctl`, `ping`, `curl`, and SSH attempt output.
+- **What remains unverified:** Public DNS resolution, resolver reachability/health, successful name-to-address result, and a complete layered diagnosis separating DNS, routing, and listener issues.
+- **Next retest:** Test a known public hostname using system name-service tools; compare with direct IP reachability; inspect resolver, route and listener separately. Avoid changing network configuration without rollback.
+
+### BASELINE-01-Q05 — Services, process usage and packages
+- **Difficulty / objective IDs:** D2–D3; O01–O05, O15
+- **Learner result:** Partial; learner-reported 25 minutes; man pages used.
+- **Task score:** **56 / 100**
+- **Rubric:** Correctness 23/40; reliability/persistence 10/20; troubleshooting/method 11/20; explanation/verification 12/20.
+- **Rationale:** Compared active/running with enabled/disabled using `systemctl status`, inspected service logs, and found process information with `ps aux | grep ssh`. Recognized `apt` on Debian and `dnf` on Rocky from prior knowledge, but no systematic distro/package-manager discovery workflow was demonstrated. No actual executable-to-package ownership query was completed. DNF help output exposed `provides`, but it was not used. Resource consumption for a target process was not successfully reported. The learner articulated a sensible general recovery method: inspect the unit/configuration and logs before restart.
+- **Execution profile:** 25 minutes; man pages (`ps`, `pgrep`) and `apt --help`/`dnf --help` reported; no internet/AI/human help reported in this question. Independent completion: partial. `lsmem` was tried with an invalid argument; service/package exploration continued.
+- **Evidence supplied:** `systemctl status`, `journalctl`, `ps`, package-manager help output, and recovery reasoning.
+- **What remains unverified:** Process CPU/memory/resource use, package manager identification independent of prior knowledge, package owning an executable, service config validation and any required restart verification.
+- **Next retest:** Inspect a running PID's CPU/memory and parent/service relationship; identify package tools from distro/package database evidence; query package ownership for a known executable on both Debian and Rocky without installing anything.
+
+### Cross-question interpretation and disposition
+- **Provisional scores:** Q01 78; Q02 52; Q03 46; Q04 70; Q05 56. Arithmetic mean: 60.4/100. This is a diagnostic estimate, not an official exam score.
+- **Time:** 95 minutes total, exceeding the nominal 75-minute target; record as actual time, not a score penalty by itself.
+- **Strongest demonstrated areas:** Basic shell/file operations and redirection; gathering state with `ip`, `ss`, `systemctl`, `journalctl`, `lsblk`, `df`, and `du`; adapting between Debian and Rocky service/package naming.
+- **Highest-priority gaps:** Shared-directory permission model (setgid/sticky/default ACL); storage metadata/inodes/fstab safety; DNS/name-service resolution and layered troubleshooting; process resource inspection; package ownership/provider lookup.
+- **Status rule:** Mark sampled objectives `DG` (diagnosed), not `M`. Objectives not sampled remain `NS`. The diagnostic does not satisfy the syllabus mastery gate.
+- **Next session:** Multiple short lesson cycles on shared permissions, storage inspection, DNS diagnosis, process usage, and package ownership; then a separate cumulative practical master test and progress/history update.
+

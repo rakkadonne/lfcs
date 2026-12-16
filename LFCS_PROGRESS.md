@@ -48,30 +48,33 @@ Do not infer mastery from familiarity or one guided success. Every objective mus
 | Field | Value |
 |---|---|
 | Plan version | Initial consolidated version |
-| Study phase | Setup / baseline assessment |
-| Study day | 0 |
+| Study phase | Baseline complete; targeted remediation pending |
+| Study day | 0 (baseline assessment; curriculum Day 1 not yet started) |
 | Week | 0 of 6 target weeks |
-| Focused study time completed | 0 min (update from actual learner-reported time) |
-| Lab distribution/version | Not yet recorded |
-| Lab type / access | Not yet recorded |
-| Last session date | Not started |
+| Focused study time completed | 95 min baseline assessment (learner-reported; five tasks) |
+| Lab distribution/version | Debian GNU/Linux 13 (trixie); Rocky Linux 10.2 (Red Quartz) |
+| Lab type / access | Two VMs; SSH access; internet available; snapshots/rollback on both VMs |
+| Last session date | 2026-12-16 (baseline results submitted) |
 | Last weekly test | Not taken |
 | Latest integrated simulation | Not taken |
-| Overall readiness | Not assessed |
-| Last updated | 2026-11-21 |
+| Overall readiness | Not assessed; baseline indicates substantial gaps; no mastery claims |
+| Last updated | 2026-12-16 |
 
 ## 2. Current plan and exact next action
 
-**Current phase:** Setup and baseline.
+**Current phase:** Baseline diagnosed; begin targeted remediation before advancing by calendar.
 
-**Before/at the first study session:**
-1. Confirm Linux distro/version, VM access, whether snapshots are available, and which tools/services can be safely used.
-2. Run a baseline diagnostic across all five domains. It should sample objectives rather than try to teach everything in one sitting.
-3. Use the diagnostic to classify objectives `DG`, `IP`, or `RV`; do not assign `M` until mastery evidence is obtained.
-4. Build/confirm the granular six-week matrix mapping each objective to lesson cycles, practical labs, grading checks, daily test-bank questions and weekly tests. The objective inventory in the master syllabus is the coverage authority.
-5. Begin Day 1 with the highest-value gaps while retaining the planned full coverage.
+**Completed:** `BASELINE-01` (five questions across all five domains, Open-reference mode). Total learner-reported task time: 95 minutes. Detailed scoring, evidence, and execution profiles are in `LFCS_TEST_HISTORY.md`.
 
-**Next session plan:** Read master syllabus; confirm lab environment; conduct baseline; append every baseline question and result to `LFCS_TEST_HISTORY.md`; update this file.
+**Next session plan (Day 1):**
+1. Start with a short lesson cycle on shared directory permissions: setgid versus sticky bit, group ownership, umask, default permissions, and verification. Re-test the Q02 outcome in a changed scenario.
+2. Run a focused storage inspection cycle: `lsblk -f`, `blkid`, `findmnt`, `df -hT`, `df -i`, `du`, and safe `/etc/fstab` reading/validation concepts. No destructive storage changes.
+3. Add short retrieval/practice on `ps`/`top`/`free` and package ownership/provider lookup across Debian (`dpkg-query`/`dpkg -S`, `apt-file` when available) and Rocky (`rpm -qf`, `dnf provides`). Verify current commands on the actual distro; don't install packages just for the baseline.
+4. Practice DNS diagnosis using `getent hosts`, `resolvectl` where applicable, `getent ahosts`, `curl` to a known public hostname, and a layered check of resolver, route, and connectivity. Avoid changing VM networking without a rollback plan.
+5. Include short exercises for `grep`/`wc` output handling and exact result verification, then a separate cumulative practical master test as prescribed by the syllabus.
+6. Revisit all P1 weaknesses in changed scenarios. Keep objective statuses at `DG` until practical remediation and later retention evidence justify `IP` or `M`.
+
+Do not treat the six-week target as a deadline that overrides mastery evidence. Continue with multiple short lesson cycles, a separate daily cumulative practical master test, and end-of-session progress/history updates.
 
 ## 3. Current environment and assessment preferences
 
@@ -80,7 +83,7 @@ Do not infer mastery from familiarity or one guided success. Every objective mus
 | Host OS / terminal | Not recorded |
 | Linux lab distro/version | Not recorded |
 | VM/hypervisor | Not recorded |
-| Snapshot/rollback available | Not recorded |
+| Snapshot/rollback available | Yes, both VMs |
 | Assessment mode for next test | Declare before test; default to Open-reference unless learner chooses otherwise |
 | Internet use tracking | Learner-reported; record what was searched and time |
 | Man/local documentation tracking | Record resources and time; do not automatically penalize |
@@ -112,7 +115,7 @@ For each new test, summarize:
 ### Daily Master Test record
 | Assessment ID | Date | Type / mode | Score | Time | Independence/resource trend | Main finding |
 |---|---|---|---:|---:|---|---|
-| None yet | — | — | — | — | — | Baseline pending |
+| BASELINE-01 | 2026-12-16 | Baseline / Open-reference | 60.4 / 100 avg. (provisional rubric) | 95 min total | Man pages; no internet/AI reported for Q01-Q03/Q05; internet search reported in Q04 | Strong command discovery effort; permission inheritance, storage metadata, DNS diagnosis, process resource usage, and package ownership need remediation |
 
 ### On-demand Targeted Practical Test (TPT) record
 
@@ -128,7 +131,7 @@ Add one line per completed study day. Do not put full transcripts here.
 
 | Day / date | Focused minutes | Cycle objective IDs | Daily test ID / score | Main improvement | Weaknesses carried forward | Next action |
 |---|---:|---|---|---|---|---|
-| — | — | — | — | — | — | — |
+| Baseline / 2026-12-16 | 95 | E01–E08,E10–E11; U01–U06; S01–S08,S13; N01–N07; O01–O05,O15 | BASELINE-01 / avg. 61 | Useful command discovery and cross-distro evidence collection | Shared permissions, storage metadata, DNS, process usage, package ownership | Day 1 remediation cycles + cumulative master test |
 
 ### Weekly review record
 
@@ -150,61 +153,61 @@ Initial state is `NS` for all objectives. Change status only when supported by a
 
 | ID | Status | Evidence / last attempt | Next review / note |
 |---|---|---|---|
-| E01 | NS | — | — |
-| E02 | NS | — | — |
-| E03 | NS | — | — |
-| E04 | NS | — | — |
-| E05 | NS | — | — |
-| E06 | NS | — | — |
-| E07 | NS | — | — |
-| E08 | NS | — | — |
+| E01 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
+| E02 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
+| E03 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
+| E04 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
+| E05 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
+| E06 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
+| E07 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
+| E08 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
 | E09 | NS | — | — |
-| E10 | NS | — | — |
-| E11 | NS | — | — |
+| E10 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
+| E11 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
 | E12 | NS | — | — |
 | E13 | NS | — | — |
 | E14 | NS | — | — |
 | E15 | NS | — | — |
-| U01 | NS | — | — |
-| U02 | NS | — | — |
-| U03 | NS | — | — |
-| U04 | NS | — | — |
-| U05 | NS | — | — |
-| U06 | NS | — | — |
+| U01 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
+| U02 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
+| U03 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
+| U04 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
+| U05 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
+| U06 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
 | U07 | NS | — | — |
 | U08 | NS | — | — |
 | U09 | NS | — | — |
-| S01 | NS | — | — |
-| S02 | NS | — | — |
-| S03 | NS | — | — |
-| S04 | NS | — | — |
-| S05 | NS | — | — |
-| S06 | NS | — | — |
-| S07 | NS | — | — |
-| S08 | NS | — | — |
+| S01 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
+| S02 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
+| S03 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
+| S04 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
+| S05 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
+| S06 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
+| S07 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
+| S08 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
 | S09 | NS | — | — |
 | S10 | NS | — | — |
 | S11 | NS | — | — |
 | S12 | NS | — | — |
-| S13 | NS | — | — |
-| N01 | NS | — | — |
-| N02 | NS | — | — |
-| N03 | NS | — | — |
-| N04 | NS | — | — |
-| N05 | NS | — | — |
-| N06 | NS | — | — |
-| N07 | NS | — | — |
+| S13 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
+| N01 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
+| N02 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
+| N03 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
+| N04 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
+| N05 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
+| N06 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
+| N07 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
 | N08 | NS | — | — |
 | N09 | NS | — | — |
 | N10 | NS | — | — |
 | N11 | NS | — | — |
 | N12 | NS | — | — |
 | N13 | NS | — | — |
-| O01 | NS | — | — |
-| O02 | NS | — | — |
-| O03 | NS | — | — |
-| O04 | NS | — | — |
-| O05 | NS | — | — |
+| O01 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
+| O02 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
+| O03 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
+| O04 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
+| O05 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
 | O06 | NS | — | — |
 | O07 | NS | — | — |
 | O08 | NS | — | — |
@@ -214,7 +217,7 @@ Initial state is `NS` for all objectives. Change status only when supported by a
 | O12 | NS | — | — |
 | O13 | NS | — | — |
 | O14 | NS | — | — |
-| O15 | NS | — | — |
+| O15 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario; not mastered |
 
 ### Domain dashboard
 
@@ -222,11 +225,11 @@ Update after a meaningful assessment. Scores are not substitutes for objective e
 
 | Domain | Latest test score | Objectives mastered / applicable | Critical gaps? | Notes |
 |---|---:|---:|---|---|
-| Essential Commands | — | 0 / 15 | Unknown | Baseline pending |
-| Users and Groups | — | 0 / 9 | Unknown | Baseline pending |
-| Storage | — | 0 / 13 | Unknown | Baseline pending |
-| Networking | — | 0 / 13 | Unknown | Baseline pending |
-| Operations and Deployment | — | 0 / 15 | Unknown | Baseline pending |
+| Essential Commands | 78 / 100 (E01–E08, E10–E11 sample) | 0 / 15 | Yes | Basic file/redirection workflow; verify output/count and permissions on all required artifacts. |
+| Users and Groups | 52 / 100 (U01–U06 sample) | 0 / 9 | Yes | Can create users/group; shared-directory inheritance and permissions not yet reliable. |
+| Storage | 46 / 100 (S01–S08, S13 sample) | 0 / 13 | Yes | Knows `lsblk`, `df`, `du`; missing filesystem/UUID/inode evidence and fstab validation workflow. |
+| Networking | 70 / 100 (N01–N07 sample) | 0 / 13 | Yes | Good interface/route/socket/service evidence; DNS resolution and layered diagnosis need practice. |
+| Operations and Deployment | 56 / 100 (O01–O05, O15 sample) | 0 / 15 | Yes | Can inspect systemd and identify apt/dnf; process resource usage and package ownership lookup incomplete. |
 
 ## 7. Weakness Register and Interpretation of Test Results
 
@@ -237,7 +240,12 @@ Use this compact format and add rows only when an objective changes status or me
 
 | Priority | Objective(s) | Observed gap / root cause | Remediation | Due / trigger | State |
 |---|---|---|---|---|---|
-| — | — | Baseline not yet run | Run baseline assessment | First study session | Open |
+| P1 | U01–U06 | Shared directory was not configured with setgid/default access; confusion between sticky bit and setgid; file mode/ownership needed repeated corrections. | Teach group collaboration model, setgid directory, umask/default ACL distinctions; verify two-user create/write/delete behavior. | Day 1 changed-scenario retest | Open |
+| P1 | S01–S08, S13, E14 | `lsblk`, `df -h`, `du` used, but filesystem type/UUID, inode capacity, and persistent mount validation were not evidenced. | Storage inspection command-selection lab; read `/etc/fstab`, validate safely, explain recovery without modifying mounts. | Day 1–2 retest | Open |
+| P1 | N04–N07 | Resolver timeouts observed; public hostname resolution not tested; local `/etc/hosts` name resolution confused with DNS; routing diagnosis needs layered checks. | Compare `getent hosts`, `getent ahosts`, `ip route`, resolver config and `curl` to public hostname; distinguish name-service, route, and listener failures. | Day 1–2 retest | Open |
+| P1 | O01 | Process listing attempted, but resource usage was not identified. | Practice `ps` format fields, `top`/`htop` if available, `free`, `pgrep`, and service PID/cgroup inspection. | Day 1 retest | Open |
+| P1 | O04 | Recognized `apt` and `dnf` from prior knowledge; no systematic discovery method or executable-to-package lookup completed. | Compare distro markers and package database tools; practice `dpkg-query -S`/`dpkg -S`, `rpm -qf`, `dnf provides`; verify package metadata. | Day 1–2 retest | Open |
+| P2 | E05–E06, E10–E11 | Q01 largely succeeded, but output count was written to a file rather than explicitly reported as a clean count; only `user.log` permission was checked/set. | Practice exact filtering/count pipelines and verify every required artifact with `stat`, `readlink`, `cmp`, and `wc`. | Next cumulative test | Open |
 
 Priority guidance: `P0` safety/critical; `P1` blocks independent administration; `P2` reliability/efficiency; `P3` polish/optional depth.
 
@@ -250,3 +258,11 @@ Priority guidance: `P0` safety/critical; `P1` blocks independent administration;
 - [ ] Current session ledger and exact next action are updated.
 - [ ] Any unverified claims or missing evidence are explicitly marked.
 - [ ] A Git commit is made or suggested.
+
+## 9. BASELINE-01 interpretation
+
+- Assessment mode: Open-reference. Man pages reported for all questions; internet search was explicitly reported in Q04; no AI/human assistance reported. Exact search terms/time were not reported.
+- Learner-reported time: Q01 10m, Q02 25m, Q03 20m, Q04 15m, Q05 25m; total 95m (over the nominal 75m plan).
+- Provisional scores: Q01 78, Q02 52, Q03 46, Q04 70, Q05 56; arithmetic mean 60.4/100. These are diagnostic rubric estimates, not an LFCS exam score or readiness prediction.
+- No objective is mastered by this baseline. Sampled objectives are marked `DG` (diagnosed); untested objectives remain `NS`.
+- Safety note: learner stopped `cockpit.socket` during the network/service investigation and later restarted it; observed test was on Rocky and was not an SSH/firewall change. Confirm service state in the next session if needed.
