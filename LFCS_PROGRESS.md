@@ -47,34 +47,30 @@ Do not infer mastery from familiarity or one guided success. Every objective mus
 | Field | Value |
 |---|---|
 | Plan version | Initial consolidated version; no plan change recorded |
-| Study phase | Day 1 remediation completed; targeted retests and retention evidence pending |
-| Study day | 1 (first remediation day completed) |
+| Study phase | Current syllabus first-pass: E01–E05 taught; cumulative practical assessment completed; proceed to E06 |
+| Study day | Not reliably consolidated across sessions; last dated prior entry was Day 1 (2026-12-20) |
 | Week | Week 1 of 6 target weeks |
-| Focused study time completed | Baseline 95 min; Day 1 remediation/test time recorded in history; detailed total not fully consolidated |
+| Focused study time completed | Prior total not consolidated; 2026-12-23 master test: 55 min reported; lesson-cycle time not reported |
 | Lab distribution/version | Debian GNU/Linux 13 (trixie); Rocky Linux 10.2 |
 | Lab type / access | Two VMs; SSH access; internet available; snapshots/rollback on both VMs |
-| Last session date | 2026-12-20 |
-| Last daily master test | DAY1-MASTER-01, 2026-12-20, provisional 70.8/100 |
+| Last session date | 2026-12-23 |
+| Last daily master test | E01-E05-MASTER-2026-12-23, provisional 74/100 |
 | Last weekly test | Not taken |
 | Latest integrated simulation | DAY1-MASTER-01 included an integrated troubleshooting task; no full integrated simulation yet |
 | Overall readiness | Not assessed; diagnostic evidence shows meaningful gaps; no mastery claims |
-| Last updated | 2026-12-20 |
+| Last updated | 2026-12-23 |
 
 ## 2. Current plan and exact next action
 
-**Current phase:** Remediation has begun. Do not advance by calendar alone. Re-test high-priority gaps in changed scenarios and then continue the objective sequence in `LFCS_MASTER_SYLLABUS.md`.
+**Current phase:** First-pass learning is underway against the current E01–E15 syllabus. Continue in objective order; do not repeat a full retest of E01–E05 now. Keep the specific weaknesses below in normal lesson practice and spaced review.
 
-**Completed on 2026-12-20:** Four short remediation cycles (shared permissions, storage inspection, processes/package ownership, DNS), plus text-processing retrieval and a separate six-question cumulative practical master test. Detailed evidence and per-question grading are in `LFCS_TEST_HISTORY.md`.
+**Completed on 2026-12-23:** A cumulative practical master test covering E01–E05, with added emphasis on E04–E05. Provisional score 74/100 in 55 minutes. Per-question evidence and detailed grading should be appended to `LFCS_TEST_HISTORY.md`; the existing history is append-only.
 
-**Next session — begin with independent changed-scenario retests:**
+**Next session — continue with E06 (text processing):**
 
-1. **Shared permissions (P1):** Build a fresh collaboration scenario. Demonstrate setgid group inheritance and sticky-bit delete/rename protection; verify two users can create/read/write as required, and test deletion/rename behavior. Explain the trade-offs. Do not disable `fs.protected_regular` as a generic workaround.
-2. **Debian package ownership (P1):** Resolve the previously incomplete `curl` executable-to-package lookup on Debian 13. Identify the executable path, check the installed package database with appropriate `dpkg`/`dpkg-query` commands, and distinguish “no match” from “package not installed,” PATH issues, and missing package-file indexes. Compare with the already demonstrated Rocky `rpm -qf` workflow.
-3. **Process resources (P1):** Independently identify the top CPU and memory consumers using appropriate `ps`/`top`/`free` commands; explain transient rankings and verify the output includes actual process rows, not only a header.
-4. **DNS layered diagnosis (P1):** Compare configured-resolver `dig`, direct-resolver `dig` if useful, `getent hosts`/`getent ahosts`, resolver configuration, `ip route`, and `curl` to a public hostname. State exactly which layer each result tests; do not infer internet access from a route table alone.
-5. **Integrated troubleshooting (P1):** Use a new path and failure scenario. Collect evidence with `namei -l`, `id`, `stat`, `getfacl` when available, `findmnt -T`, `df -hT`, and `df -i`; identify the cause before changing anything, apply the smallest safe fix, then verify the original operation and persistence as appropriate.
-6. After these retests, continue the next syllabus lesson cycles. Include a separate cumulative daily master test, then update this file and append the test history. Keep text-processing exact-output practice in the rotation.
-7. Schedule spaced retention checks for shared permissions, storage, DNS, and package ownership rather than treating a successful immediate retest as mastery.
+1. Learn the remaining E06 coverage at LFCS practical depth: `cut`, `sort`, `uniq`, `wc`, `tr`, `paste`, `join`, `sed`, and `awk`, including pipelines, exact output, and safe file handling.
+2. Keep today’s observed gaps in the normal E06/E04/E05 practice where relevant: choose `find` scope and time predicates precisely (`-mtime` rounds in whole 24-hour periods, so `-mtime +7` generally selects files at least 8 days old; use minute-based age predicates when a strict 7-day boundary matters); distinguish `mtime`, `ctime`, and birth time; build regexes against the actual record structure; and verify generated evidence files, counts, and unchanged source files.
+3. Do not schedule another immediate E01–E05 retest. Use one changed-scenario retention check later, only if needed, while continuing the syllabus sequence.
 
 The six-week target is not a deadline that overrides mastery evidence. Continue with multiple short lesson cycles, a separate daily cumulative practical master test, and end-of-session progress/history updates.
 
@@ -104,8 +100,11 @@ This is a compact index. Full question-by-question data, command evidence, execu
 |---|---|---|---:|---:|---|---|
 | BASELINE-01 | 2026-12-16 | Baseline / Open-reference | 60.4 / 100 average (provisional) | 95 min total | Man pages reported; internet search reported for Q04; no AI/human help reported | Initial diagnostic: permission inheritance, storage evidence, DNS, process resources, and package ownership needed remediation |
 | DAY1-MASTER-01 | 2026-12-20 | Daily cumulative practical / Open-reference | 70.8 / 100 average (provisional coaching rubric) | 59 min reported | Open-reference; commands and evidence submitted by learner; detailed resource-use timing not fully recorded | Storage and basic text handling strongest; shared-directory delete protection and integrated troubleshooting remain weak; Debian curl package lookup incomplete |
+| E01-E05-MASTER-2026-12-23 | 2026-12-23 | Cumulative practical / Open-reference | 74 / 100 provisional | 55 min reported | Commands and explanations submitted by learner; detailed resource/search timing not fully reported | Stronger on direct grep patterns and command discovery; gaps in `find -mtime` scope, `ctime` semantics, regex against timestamped records, and artifact/count/source verification |
 
 **DAY1-MASTER-01 per-question provisional scores:** Q1 shared permissions 55; Q2 storage 90; Q3 process/package 65; Q4 DNS 75; Q5 text processing 85; Q6 integrated troubleshooting 55. Arithmetic mean = 70.8/100. These are diagnostic coaching estimates, not an LFCS exam score or readiness prediction.
+
+**E01-E05-MASTER-2026-12-23 per-question provisional scores:** Q01 3/5; Q02 4/7; Q03 8/8; Q04 7/8; Q05 5/8; Q06 8/8; Q07 4/6; Q08 8/10; Q09 2/7; Q10 8/8; Q11 8/10; Q12 5/10; Q13 4/5. Total 74/100, 55 minutes reported. Detailed evidence and grading rationale belong in `LFCS_TEST_HISTORY.md`.
 
 ### On-demand Targeted Practical Test (TPT) record
 
@@ -116,8 +115,11 @@ This is a compact index. Full question-by-question data, command evidence, execu
 ### Assessment interpretation and trend
 
 - Baseline average: 60.4/100 over five tasks in 95 minutes.
+- E01–E05 cumulative practical on 2026-12-23: provisional 74/100 in 55 minutes; coaching rubric, not a live-exam prediction.
+- Today’s main gaps: `find` was run against the wrong tree and used `-mtime 7` rather than an older-than-seven-days predicate; `ctime` was confused with creation time; a severity regex ignored the timestamp prefix; output files/counts and source-file integrity were not fully verified.
 - Day 1 cumulative practical: 70.8/100 over six tasks in 59 minutes, learner-reported.
-- The nominal score rose by 10.4 points, but the assessments differ in task mix and rubric context; do not treat this as a directly comparable standardized improvement or readiness prediction.
+- 2026-12-23 E01–E05 cumulative practical: 74/100 over 13 questions in 55 minutes, learner-reported.
+- The 2026-12-23 score is 13.6 points above the 2026-12-16 baseline average, but the assessments differ in task mix and rubric context; do not treat this as a standardized improvement or readiness prediction.
 - Stronger evidence: storage inspection (90) and text processing (85) in the Day 1 test.
 - Most urgent gaps: shared-directory deletion semantics (55), integrated troubleshooting (55), and Debian executable/package ownership lookup (part of Q3, not completed).
 - Q4 DNS (75) showed basic layered investigation but needs a more explicit comparison between configured resolution and connectivity.
@@ -131,6 +133,7 @@ This is a compact index. Full question-by-question data, command evidence, execu
 |---|---:|---|---|---|---|---|
 | Baseline / 2026-12-16 | 95 assessment minutes | E01–E08,E10–E11; U01–U06; S01–S08,S13; N01–N07; O01–O05,O15 | BASELINE-01 / avg. 60.4 | Useful command discovery and cross-distro evidence collection | Shared permissions, storage metadata, DNS, process resources, package ownership | Day 1 remediation cycles and cumulative test |
 | Day 1 / 2026-12-20 | Not fully consolidated; see history | Shared permissions; storage inspection; process/package ownership; DNS; text processing; integrated troubleshooting | DAY1-MASTER-01 / avg. 70.8 | Improved command selection for storage/text tasks; demonstrated shared-group collaboration with setgid in guided practice | Sticky-bit behavior; Debian curl ownership; process-resource output interpretation; DNS layering; integrated diagnosis | Independent changed-scenario retests, then next syllabus cycles and cumulative test |
+| 2026-12-23 | 55 min test time; lesson time not reported | E01–E05; emphasis on E04–E05 | E01-E05-MASTER-2026-12-23 / 74 provisional | Correctly handled many grep patterns, fixed-string search, exit statuses, command discovery, and basic `find` depth | `find` scope/time predicate; `ctime` vs birth time; regex must match actual log structure; verify all artifacts/counts and source integrity | Continue E06 lesson cycles; fold weaknesses into practice and schedule no immediate retest |
 
 ### Weekly review record
 
@@ -149,11 +152,11 @@ Status reflects current evidence, not mere exposure. The day’s guided practice
 
 | ID | Status | Evidence / last attempt | Next review / note |
 |---|---|---|---|
-| E01 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario |
-| E02 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario |
-| E03 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario |
-| E04 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario |
-| E05 | IP | BASELINE-01; DAY1 text-processing cycle and Q5 | Retest exact output/count handling |
+| E01 | IP | Taught; E01–E05 cumulative practical on 2026-12-23; see history | Continue sequence; use spaced review rather than immediate retest |
+| E02 | IP | Taught; E01–E05 cumulative practical on 2026-12-23; see history | Continue sequence; use spaced review rather than immediate retest |
+| E03 | IP | Taught; E01–E05 cumulative practical on 2026-12-23; see history | Continue sequence; use spaced review rather than immediate retest |
+| E04 | IP | Taught; E01–E05 cumulative practical on 2026-12-23; see history | Reinforce exact `find` scope/time predicates during later practice |
+| E05 | IP | Taught; E01–E05 cumulative practical on 2026-12-23; see history | Reinforce regex boundaries against real log structure; no immediate retest |
 | E06 | IP | BASELINE-01; DAY1 text-processing cycle and Q5 | Retest exact output/count handling |
 | E07 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario |
 | E08 | DG | BASELINE-01 diagnostic; see history | Remediate and retest in changed scenario |
@@ -233,13 +236,13 @@ Use one row per meaningful gap. Keep it actionable and link it to test-history q
 
 | Priority | Objective(s) | Observed gap / root cause | Remediation | Due / trigger | State |
 |---|---|---|---|---|---|
-| P1 | U01–U06 | Q1 scored 55. Setgid/shared-group collaboration was practiced successfully, but the cumulative test did not implement delete protection; file was deleted. Learner previously conflated setgid and sticky-bit roles. | In a fresh directory, verify group inheritance, write access, sticky-bit deletion/rename rules, and two-user behavior. Explain that sticky bit is about unlink/rename, not ordinary file writing. | Next session changed-scenario retest | Open |
-| P1 | O04 / Debian package lookup | Rocky `rpm -qf /usr/bin/curl` succeeded, but Debian curl executable ownership lookup remains unresolved/incomplete. | Verify `command -v curl`, resolve actual path, query installed package metadata with `dpkg -S`/`dpkg-query -S`; diagnose a no-match carefully and use `apt-file` only if relevant/available. | Next session | Open |
-| P1 | O01 | Process-resource identification was only partially evidenced; a `ps ... | head -n 1` command returned the header only before the command was corrected. CPU rankings are transient. | Use `ps aux --sort=-%cpu` and `--sort=-%mem` with sufficient rows, `top`, `free`, and process-specific inspection; explain snapshot limitations. | Next session | Open |
-| P1 | N04–N07 | DNS test used direct resolver and `getent`; connectivity checks were present, but configured-resolver comparison and the exact layer proved by each command need clearer explanation. | Compare `dig example.com`, `dig @1.1.1.1 example.com` when useful, `getent hosts`/`ahosts`, resolver config, `ip route`, and `curl` to a public hostname. Avoid treating a route as proof of internet access. | Next session | Open |
-| P1 | E/U/S/N/O integrated diagnosis | Q6 scored 55. Suggested several useful commands, but the evidence sequence, path traversal/ACL checks, root-cause isolation, and post-fix verification were not complete. | In a changed scenario use `namei -l`, `id`, `stat`, `getfacl`, `findmnt -T`, `df -hT`, `df -i`; state hypothesis before fix and verify operation after fix. | Next session | Open |
-| P2 | S01–S08,S13 | Q2 scored 90 and provided useful storage evidence. Some command choices could be more path-specific (`df -hT /path`, `df -i /path`). `findmnt --verify` produced a CD-ROM filesystem-type warning, not a root filesystem failure. | Retest on a different target path; distinguish capacity, inode exhaustion, filesystem type, mount source/options, and fstab validation warnings. | Next storage retention check | Monitor |
-| P2 | E05–E06,E10–E11 | Text-processing Q5 scored 85. Correctly used `cut`, anchored `grep`, `wc`, and count commands; continue precise anchors and clean output handling. | Practice exact match boundaries and redirection/stdin differences; verify every required artifact. | Next cumulative test | Monitor |
+| P1 | U01–U06 | Q1 scored 55. Setgid/shared-group collaboration was practiced successfully, but the cumulative test did not implement delete protection; file was deleted. Learner previously conflated setgid and sticky-bit roles. | In a fresh directory, verify group inheritance, write access, sticky-bit deletion/rename rules, and two-user behavior. Explain that sticky bit is about unlink/rename, not ordinary file writing. | Later spaced review; not the next session | Open |
+| P1 | O04 / Debian package lookup | Rocky `rpm -qf /usr/bin/curl` succeeded, but Debian curl executable ownership lookup remains unresolved/incomplete. | Verify `command -v curl`, resolve actual path, query installed package metadata with `dpkg -S`/`dpkg-query -S`; diagnose a no-match carefully and use `apt-file` only if relevant/available. | Later spaced review; not the next session | Open |
+| P1 | O01 | Process-resource identification was only partially evidenced; a `ps ... | head -n 1` command returned the header only before the command was corrected. CPU rankings are transient. | Use `ps aux --sort=-%cpu` and `--sort=-%mem` with sufficient rows, `top`, `free`, and process-specific inspection; explain snapshot limitations. | Later spaced review; not the next session | Open |
+| P1 | N04–N07 | DNS test used direct resolver and `getent`; connectivity checks were present, but configured-resolver comparison and the exact layer proved by each command need clearer explanation. | Compare `dig example.com`, `dig @1.1.1.1 example.com` when useful, `getent hosts`/`ahosts`, resolver config, `ip route`, and `curl` to a public hostname. Avoid treating a route as proof of internet access. | Later spaced review; not the next session | Open |
+| P1 | E/U/S/N/O integrated diagnosis | Q6 scored 55. Suggested several useful commands, but the evidence sequence, path traversal/ACL checks, root-cause isolation, and post-fix verification were not complete. | In a changed scenario use `namei -l`, `id`, `stat`, `getfacl`, `findmnt -T`, `df -hT`, `df -i`; state hypothesis before fix and verify operation after fix. | Later spaced review; not the next session | Open |
+| P2 | S01–S08,S13 | Q2 scored 90 and provided useful storage evidence. Some command choices could be more path-specific (`df -hT /path`, `df -i /path`). `findmnt --verify` produced a CD-ROM filesystem-type warning, not a root filesystem failure. | Retest on a different target path; distinguish capacity, inode exhaustion, filesystem type, mount source/options, and fstab validation warnings. | Spaced storage retention check when scheduled | Monitor |
+| P2 | E04–E05 | 2026-12-23 cumulative test: `find` used wrong scope and `-mtime 7` did not mean older than seven days; `ctime` was described as creation time; a regex failed to account for timestamp prefixes; generated artifacts/counts/source integrity were not fully verified. | In normal practice, specify the target tree and time meaning before running `find`; remember ctime is inode-status change time, not creation time; test regex against a sample line; verify expected file count/content and use `diff`/checksums where appropriate. | Integrate into later E04/E05 review; no immediate retest | Open |
 
 Priority guidance: `P0` safety/critical; `P1` blocks independent administration; `P2` reliability/efficiency; `P3` polish/optional depth.
 
@@ -284,15 +287,15 @@ Priority guidance: `P0` safety/critical; `P1` blocks independent administration;
 - Q5: successfully used `cut`, `grep '^root:'`, `wc -l`, and `grep -c`; count of `/bin/bash` entries was 3 and `/etc/passwd` had 27 lines in the observed VM.
 - Q6: useful initial command selection, but root-cause isolation and complete verification need more structure. Use path traversal, identity, ACL/mode, mount, space, and inode evidence before changing state.
 - Execution profile: completed within the 75-minute limit; Q5 was fastest (2m) and Q6 longest (18m). Times are learner-reported. Resource/search timings for this assessment were not fully captured.
-- No mastery claims. Next step is independent changed-scenario retesting, then spaced retention.
+- No mastery claims. Continue the current syllabus sequence; use changed-scenario and spaced-retention checks later where evidence warrants them.
 
 ## 11. Session handoff
 
-**Exact next action:** Start the next session with the independent shared-permissions changed-scenario retest, then Debian curl package ownership, process-resource interpretation, DNS layering, and integrated troubleshooting. After those short cycles, run a separate cumulative daily master test and update both progress and history.
+**Exact next action:** Start E06 (text processing) lesson cycles and cover the remaining commands at LFCS practical depth. Integrate the E04/E05 weaknesses from the 2026-12-23 test into ordinary practice; do not spend another session retesting the same objectives immediately. Append the 2026-12-23 assessment details to `LFCS_TEST_HISTORY.md` (append-only).
 
-**Suggested Git commit message:** `Update LFCS progress after Day 1 remediation and master test`
+**Suggested Git commit message:** `Update LFCS progress after 2026-12-23 E01-E05 master test`
 
 **Files expected to change at this handoff:**
-- `LFCS_PROGRESS.md` — this full replacement snapshot.
-- `LFCS_TEST_HISTORY.md` — append the Day 1 remediation and `DAY1-MASTER-01` details if not already present; do not overwrite earlier attempts.
-- `LFCS_MASTER_SYLLABUS.md` — unchanged unless the agreed plan or grading rules actually change.
+- `LFCS_PROGRESS.md` — update the current state, latest assessment, current E01–E05 evidence, weaknesses, and next action.
+- `LFCS_TEST_HISTORY.md` — append the 2026-12-23 E01–E05 master-test details; 
+- `LFCS_MASTER_SYLLABUS.md` — unchanged; no syllabus or grading-rule change was required.
