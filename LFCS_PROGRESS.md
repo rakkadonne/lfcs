@@ -246,16 +246,6 @@ Use one row per meaningful gap. Keep it actionable and link it to test-history q
 
 Priority guidance: `P0` safety/critical; `P1` blocks independent administration; `P2` reliability/efficiency; `P3` polish/optional depth.
 
-### Technical interpretation notes to retain
-
-- `umask` applies to processes and does not retroactively change existing objects or independently configure later shells.
-- Setgid on a directory supports inherited group ownership. The sticky bit restricts who may unlink/rename directory entries; it is not a general write-access mechanism.
-- Do not recommend disabling `fs.protected_regular` as a generic workaround. In the observed lab, a create-style open on an existing file returned `EACCES`, while append without `O_CREAT` succeeded; diagnose the exact syscall/operation and kernel safeguard before proposing changes.
-- For DNS, `dig` tests DNS directly; `getent` follows the system name-service configuration. A successful ping to an IP tests limited IP reachability, not DNS or general HTTPS access. A route table alone does not prove external connectivity.
-- `command -v` only searches the current `PATH`; a missing result does not prove an executable is absent. Package ownership tools require the actual executable path and installed package database evidence.
-- `df -hT /path` and `df -i /path` are path-specific and help distinguish byte capacity from inode capacity. `du` describes directory usage, not filesystem free space.
-- A transient CPU ranking and a header-only command result are not sufficient evidence of the highest-consuming process.
-
 ## 8. Update checklist after each session
 
 - [ ] Each formal test question has an individual score and execution profile in test history.
@@ -267,29 +257,7 @@ Priority guidance: `P0` safety/critical; `P1` blocks independent administration;
 - [ ] Master syllabus changed only if the plan itself changed.
 - [ ] A Git commit is made by the learner or a suggested commit message is provided.
 
-## 9. Baseline interpretation
-
-- Assessment ID: `BASELINE-01`; mode: Open-reference.
-- Learner-reported time: Q01 10m, Q02 25m, Q03 20m, Q04 15m, Q05 25m; total 95m (over nominal 75m plan).
-- Provisional scores: Q01 78, Q02 52, Q03 46, Q04 70, Q05 56; arithmetic mean 60.4/100. Diagnostic estimates only, not an LFCS exam score or readiness prediction.
-- Man pages were reported for all questions; internet search was explicitly reported for Q04; no AI/human assistance reported. Exact search terms and time were not reported.
-- No objective was mastered by the baseline. Untested objectives remain `NS`; sampled objectives were marked `DG`.
-- Safety note: learner stopped `cockpit.socket` during the network/service investigation and later restarted it; observed test was on Rocky and was not an SSH/firewall change. Confirm service state only if relevant to a later task.
-
-## 10. Day 1 interpretation
-
-- Assessment ID: `DAY1-MASTER-01`; Open-reference; six tasks; learner-reported total 59 minutes.
-- Scores: Q1 55, Q2 90, Q3 65, Q4 75, Q5 85, Q6 55; mean 70.8/100, provisional coaching rubric.
-- Q1: group collaboration and file creation/write worked in practice, but delete protection was not configured/tested successfully. Sticky-bit behavior is a priority retest.
-- Q2: strong storage inspection. Root filesystem was ext4; space usage was about 19% and inode use about 9%. `/var/log/journal` was the largest immediate directory reported (33 MB), followed by `/var/log/installer` (16 MB). `findmnt --verify --verbose` reported zero parse errors and zero errors, with a CD-ROM filesystem-type warning.
-- Q3: Debian 13 identified. Process commands needed a correction from header-only output to include rows. Rocky `curl` path and RPM package ownership were verified; Debian curl ownership remains incomplete.
-- Q4: direct DNS lookup, `getent`, and IP ping were used. Improve configured resolver comparison and be precise about what each result proves.
-- Q5: successfully used `cut`, `grep '^root:'`, `wc -l`, and `grep -c`; count of `/bin/bash` entries was 3 and `/etc/passwd` had 27 lines in the observed VM.
-- Q6: useful initial command selection, but root-cause isolation and complete verification need more structure. Use path traversal, identity, ACL/mode, mount, space, and inode evidence before changing state.
-- Execution profile: completed within the 75-minute limit; Q5 was fastest (2m) and Q6 longest (18m). Times are learner-reported. Resource/search timings for this assessment were not fully captured.
-- No mastery claims. Continue the current syllabus sequence; use changed-scenario and spaced-retention checks later where evidence warrants them.
-
-## 11. Session handoff
+## 9. Session handoff
 
 **Exact next action:** Start E06 (text processing) lesson cycles and cover the remaining commands at LFCS practical depth. Integrate the E04/E05 weaknesses from the 2026-12-23 test into ordinary practice; do not spend another session retesting the same objectives immediately. Append the 2026-12-23 assessment details to `LFCS_TEST_HISTORY.md` (append-only).
 

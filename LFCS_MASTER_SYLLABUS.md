@@ -2,8 +2,6 @@
 
 **Purpose:** This is the canonical specification for the learner's LFCS preparation. Read this file before teaching, planning, testing, grading, or handing work to another LLM. `LFCS_PROGRESS.md` is the current state; `LFCS_TEST_HISTORY.md` is the append-only assessment log. Together, these files are the portable learning system.
 
-**Status:** Initial plan specification. The learner has not yet completed a baseline assessment in the record supplied here. Do not infer that any objective is mastered.
-
 ## 1. Learner goals and constraints
 
 - Target a **six-week intensive first pass**, not an inflexible deadline.
@@ -361,22 +359,3 @@ The previously referenced format was a two-hour performance-based exam with a 67
 - Distinguish current state, persistent state, functional state, and security state.
 - If evidence is missing, mark the result **unverified**, not passed.
 - Never imply the LLM can see or control the user's VM unless an actual connected tool provides that capability.
-
-## 14. Handoff protocol for every LLM session
-
-At session start:
-1. Read this master file first.
-2. Read `LFCS_PROGRESS.md` to know the current state and next action.
-3. Read only the latest/relevant entries in `LFCS_TEST_HISTORY.md` for context on current weaknesses; query older history only when needed.
-4. Confirm the lab OS/distro if unknown or changed.
-5. Continue from `Next session plan`; do not restart the curriculum or silently change assessment rules.
-
-At session end:
-1. Grade all completed questions individually.
-2. Append detailed attempt records to `LFCS_TEST_HISTORY.md`.
-3. Update `LFCS_PROGRESS.md`: statuses, evidence, weakness register, review queue, current plan and exact next action.
-4. State what remains unverified and what the learner must provide next.
-5. Give a concise Git commit suggestion, e.g. `study: Day 03 permissions and shell test`.
-6. Do not copy the entire historical log into the handoff. The files and Git history are the source of continuity.
-
-When the learner reports an answer without reliable evidence, record it as self-report and do not overstate verification. Never invent elapsed time, documentation use, internet searches, or help usage.
